@@ -1,5 +1,8 @@
 # dnsdiff
 
+[![CI](https://github.com/rfc1180/dnsdiff/actions/workflows/ci.yml/badge.svg)](https://github.com/rfc1180/dnsdiff/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Zero-dependency CLI to diff DNS records between two nameservers (e.g. before switching NS during a domain migration) and check propagation across public resolvers. Uses a built-in pure-Python RFC 1035 UDP/TCP DNS client (Python 3.10+ stdlib only).
 
 ```text
@@ -17,6 +20,10 @@ Summary: 2 added, 1 removed, 3 unchanged
 ## Install
 
 ```bash
+# Try instantly without installing (requires uv)
+uvx --from git+https://github.com/rfc1180/dnsdiff.git dnsdiff --help
+
+# Or install permanently
 pip install git+https://github.com/rfc1180/dnsdiff.git
 ```
 
@@ -67,6 +74,11 @@ Status: converged
 | `0` | All compared records are identical | All resolvers converged on the same answer |
 | `1` | Differences found | Resolvers diverged |
 | `2` | Invalid arguments or DNS/network error | Invalid arguments or resolver error |
+
+## Related
+
+- [mailcheck](https://github.com/rfc1180/mailcheck) — email deliverability DNS auditor (MX, SPF, DKIM, DMARC, PTR)
+- [certwatch](https://github.com/rfc1180/certwatch) — bulk TLS/SSL certificate & expiry monitor
 
 ## License
 
